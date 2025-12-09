@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Question App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="app-container">
+        
+        <div id="page1" class="page active">
+            <h1 class="question-title">Click Yes if Alfez is handsome?</h1>
+            <div class="button-container">
+                <button id="yes1" class="btn yes-btn" onclick="nextPage('page2')">YES</button>
+                <button id="no1" class="btn no-btn" onclick="moveNo('no1')">NO</button>
+            </div>
+        </div>
+
+        <div id="page2" class="page">
+            <h1 class="question-title">Click Yes if you are Mad?</h1>
+            <div class="button-container">
+                <button id="yes2" class="btn yes-btn" onclick="nextPage('page4')">YES</button>
+                <button id="no2" class="btn no-btn" onclick="moveNo('no2')">NO</button>
+            </div>
+        </div>
+
+        <div id="page4" class="page">
+            <h1 class="question-title large-text">Click 'Yes' to register your property to Alfez.</h1>
+            <div class="button-container">
+                <button id="yes4" class="btn yes-btn" onclick="nextPage('page3')">YES</button>
+                <button id="no4" class="btn no-btn" onclick="moveNo('no4')">NO</button>
+            </div>
+        </div>
+
+        <div id="page3" class="page end-page">
+            <h1 class="end-message">✨ Thank You! For Property ✨</h1>
+            <button class="btn exit-btn" onclick="window.close()">EXIT</button>
+        </div>
+
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

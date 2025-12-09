@@ -1,0 +1,139 @@
+/* Base Styles */
+body {
+    background-color: #f0f6ff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* --- RESPONSIVE APP CONTAINER --- */
+#app-container {
+    /* Desktop size se chota kar diya aur responsive banaya */
+    width: 90%; 
+    max-width: 720px; /* Max width 720px rakha */
+    height: 80vh; /* Height ko screen ke hisaab se adjust kiya */
+    max-height: 500px;
+    background-color: white;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Page Management */
+.page {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
+.page.active {
+    display: flex;
+}
+
+/* --- TITLES/QUESTIONS --- */
+.question-title {
+    font-size: 26px; /* Phone par 35px bahut bada hoga */
+    font-weight: bold;
+    color: #333333;
+    margin-top: 15vh; /* Margin ko vh (viewport height) mein rakha */
+    text-align: center;
+    padding: 0 5%; 
+}
+.large-text {
+    font-size: 24px; /* Long questions ke liye thoda aur chota font */
+}
+
+/* --- BUTTONS (Main Positioning) --- */
+.btn {
+    width: 120px; /* Buttons thode chote kiye */
+    height: 45px;
+    border: none;
+    border-radius: 25px;
+    font-size: 18px; 
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.1s ease;
+    position: absolute;
+    
+    /* Buttons ko middle mein align karne ke liye naya tareeka */
+    top: 50%; /* Center vertically */
+    transform: translateY(-50%); /* Up 50% shift */
+}
+
+/* YES Button Positioning */
+.yes-btn {
+    background-color: #4CAF50;
+    /* LEFT SIDE KE LIYE: */
+    left: 20%; /* Screen ke 20% par set kiya */
+}
+.yes-btn:hover {
+    background-color: #45a049;
+}
+
+/* NO Button Positioning (The Runaway Button) */
+.no-btn {
+    background-color: #FF5252;
+    /* RIGHT SIDE KE LIYE: */
+    right: 20%; /* Screen ke 20% par set kiya (right side se) */
+    left: auto; /* Left property hata di */
+    z-index: 10;
+}
+.no-btn:hover {
+    background-color: #D32F2F;
+}
+
+/* --- End Page Styling --- */
+.end-page {
+    justify-content: center;
+}
+.end-message {
+    font-size: 30px;
+    color: #4CAF50;
+    margin-bottom: 50px;
+}
+.exit-btn {
+    width: 140px;
+    height: 50px;
+    border-radius: 28px;
+    background-color: #333333;
+    font-size: 16px;
+    position: static;
+}
+.exit-btn:hover {
+    background-color: #000000;
+}
+
+
+/* --- Media Query for Mobile Overrides --- */
+/* Jab screen bahut choti ho (like small phones), toh positioning aur theek karein */
+@media (max-width: 450px) {
+    
+    .btn {
+        width: 110px;
+        height: 40px;
+        font-size: 16px;
+    }
+    
+    .yes-btn {
+        left: 10%; /* Center se thoda door */
+    }
+    
+    .no-btn {
+        right: 10%; /* Center se thoda door */
+    }
+
+    .question-title {
+        font-size: 22px;
+    }
+    .large-text {
+        font-size: 20px;
+    }
+}
